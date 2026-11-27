@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Estimate inspection deadlines and build a route calendar for commercial kitchen exhaust and fire-suppression systems.">
+  <title>Kitchen Hood Inspection Scheduler</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <nav aria-label="Project links">
+        <a href="https://github.com/shihaowei49-cloud/nfpa96-hood-inspection-scheduler">Source on GitHub</a>
+        <a href="./LICENSE">MIT license</a>
+      </nav>
+      <h1>Kitchen hood<br>inspection scheduler</h1>
+      <p>Plan exhaust inspections and six-month UL 300 suppression visits across commercial kitchens.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="layout">
+      <section aria-labelledby="inputs-title">
+        <h2 id="inputs-title">Build a schedule</h2>
+        <form id="schedule-form">
+          <div class="window">
+            <label>As of <input id="as-of" type="date" required></label>
+            <label>Schedule through <input id="through" type="date" required></label>
+            <label>Due-soon days <input id="days" type="number" min="0" step="1" value="30" required></label>
+          </div>
+          <div id="locations"></div>
+          <div class="actions">
+            <button type="button" id="add">Add kitchen</button>
+            <button type="submit" class="primary">Calculate schedule</button>
+          </div>
+        </form>
+        <noscript><p>Enable JavaScript to calculate a schedule from these forms.</p></noscript>
+        <p id="form-error" class="error" role="alert" hidden></p>
+      </section>
+
+      <aside aria-labelledby="readiness-title">
+        <h2 id="readiness-title">Readiness</h2>
+        <p id="summary" role="status"></p>
+        <dl id="counts"></dl>
+        <h3>NFPA 96 exhaust inspection cadence</h3>
+        <dl class="cadence">
+          <div><dt>Solid fuel</dt><dd>Monthly</dd></div>
+          <div><dt>High volume, 24-hour, charbroiling, or wok</dt><dd>Quarterly</dd></div>
+          <div><dt>Moderate volume</dt><dd>Every 6 months</dd></div>
+          <div><dt>Low volume, churches, or seasonal</dt><dd>Annual</dd></div>
+        </dl>
+        <p class="note">Confirm your adopted code, inspection scope, and cleaning requirements with your authority having jurisdiction. The schedule tracks dates. Inspection findings determine cleaning needs.</p>
+      </aside>
+    </div>
+
+    <section class="results" aria-labelledby="routes-title">
+      <h2 id="routes-title">Route calendar</h2>
+      <p>Leave an inspection date blank to flag a missing record. Projected visits assume earlier visits are completed as scheduled.</p>
+      <div id="routes"></div>
+    </section>
+    <section class="results" aria-labelledby="deadline-title">
+      <h2 id="deadline-title">Deadlines by kitchen</h2>
+      <div class="table-scroll" tabindex="0" role="region" aria-labelledby="deadline-title">
+        <table>
+          <thead><tr><th scope="col">Kitchen</th><th scope="col">Track</th><th scope="col">Last inspection</th><th scope="col">Due</th><th scope="col">Status</th></tr></thead>
+          <tbody id="deadlines"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a href="https://hoodcert.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_8">HoodCert</a>
+    <a href="https://beopack.shihaoeth.site/?utm_source=github_oss&amp;utm_medium=repo_pages&amp;utm_campaign=quality_wave_8">BEOPack</a>
+  </footer>
+
+  <template id="location-template">
+    <fieldset class="kitchen">
+      <legend>Kitchen</legend>
+      <div class="location-fields">
+        <label>Kitchen name <input name="name" type="text" maxlength="80" required></label>
+        <label>Route <input name="route" type="text" maxlength="80" placeholder="Unassigned"></label>
+        <label>Cooking class
+          <select name="cookingVolume">
+            <option value="solid-fuel">Solid fuel</option>
+            <option value="high-volume">High volume</option>
+            <option value="24h">24-hour operation</option>
+            <option value="charbroiling">Charbroiling</option>
+            <option value="wok">Wok cooking</option>
+            <option value="moderate-volume">Moderate volume</option>
+            <option value="low-volume">Low volume</option>
+            <option value="churches">Church</option>
+            <option value="seasonal">Seasonal</option>
+          </select>
+        </label>
+        <label>Last exhaust inspection <input name="lastExhaustInspection" type="date"></label>
+        <label>Last suppression inspection <input name="lastSuppressionInspection" type="date"></label>
+        <button type="button" class="remove">Remove kitchen</button>
+      </div>
+    </fieldset>
+  </template>
+</body>
+</html>

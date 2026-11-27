@@ -1,0 +1,12 @@
+{
+  "name": "nfpa96-hood-inspection-scheduler",
+  "version": "1.0.0",
+  "description": "Calendar-exact NFPA 96 exhaust and UL 300 system inspection planning",
+  "type": "module",
+  "exports": "./src/index.js",
+  "files": ["src/index.js"],
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=20" },
+  "license": "MIT",
+  "repository": "https://github.com/shihaowei49-cloud/nfpa96-hood-inspection-scheduler.git"
+}
