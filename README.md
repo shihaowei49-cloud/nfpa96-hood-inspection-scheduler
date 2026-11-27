@@ -54,3 +54,8 @@ Dates are Gregorian `YYYY-MM-DD` strings in years 0001 through 9999. Month offse
 Run `node --test` from this checkout. To preview the static demo, serve the `docs/` directory on localhost with an HTTP static server and open the server's URL in a browser. For GitHub Pages, select the repository branch and `/docs` as the source. The demo imports its adjacent byte-identical module and uses text nodes for kitchen names and routes.
 
 [MIT license](./LICENSE)
+
+## Related Full Workbenches
+
+- [HoodCert](https://hoodcert.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_8)
+- [BEOPack](https://beopack.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_8)
