@@ -57,5 +57,5 @@ Run `node --test` from this checkout. To preview the static demo, serve the `doc
 
 ## Related Full Workbenches
 
-- [HoodCert](https://hoodcert.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_8)
-- [BEOPack](https://beopack.shihaoeth.site/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_8)
+- [HoodCert](https://hoodcert.runbirch.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_8)
+- [BEOPack](https://beopack.runbirch.com/?utm_source=github_oss&utm_medium=repo_pages&utm_campaign=quality_wave_8)
